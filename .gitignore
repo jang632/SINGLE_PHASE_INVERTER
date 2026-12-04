@@ -1,0 +1,180 @@
+###############################################################################
+# Vivado + Vitis (Classic & Unified IDE) — .gitignore
+# Zachowuje: .xsa, .xpr, .bd, .xci/.xcix, .xdc, .wcfg, .tcl, źródła HDL/C/C++
+###############################################################################
+
+# =============================================================================
+# 1. Vivado — katalogi robocze i wygenerowane pliki projektu
+# =============================================================================
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+*.ioplanning/
+*.srcs/sources_1/ip/*/synth/
+*.srcs/sources_1/ip/*/sim/
+*.srcs/sources_1/bd/*/ip/
+
+# Vivado — logi, dzienniki, backupy i pliki crash
+*.jou
+*.log
+*.str
+*.dmp
+*.crash
+*.backup
+*.backup.*
+vivado_pid*.str
+vivado*.backup.jou
+vivado*.backup.log
+webtalk*
+hs_err_pid*
+*.xpr.zip
+*.bd.bak
+*.xci.bak
+*.xdc.bak
+
+# Vivado — artefakty syntezy, implementacji i programowania
+*.dcp
+*.edf
+*.edif
+*.ngc
+*.ngd
+*.ncd
+*.pcf
+*.bgn
+*.bit
+*.bin
+*.mcs
+*.svf
+*.jed
+*.pdi
+*.rcdo
+*.rbd
+*.rbt
+*.msk
+*.mmi
+*.ltx
+*.rpt
+*.rpx
+*.sdf
+*.twx
+*.twr
+*.mrp
+*.map
+*.par
+*.pb
+*.xpe
+*.xdef
+
+# Vivado — symulacja (zachowuje pliki układu przebiegów *.wcfg)
+xsim.dir/
+xsim_*.log
+xsim_*.jou
+xsim_*.pb
+xelab.pb
+xvlog.pb
+xvhdl.pb
+*.wdb
+*.vcd
+*.vpd
+*.saif
+*.fsdb
+
+# =============================================================================
+# 2. Vitis (Unified IDE & Classic) — metadane IDE i katalogi budowania
+# =============================================================================
+# Metadane workspace (lokalne dla użytkownika)
+.metadata/
+.theia/
+.clangd/
+.cache/
+RemoteSystemsTempFiles/
+logs/
+_ide/.wsdata/
+_ide/setting.json
+_ide/workspace_journal*.py
+_ide/bitstream/
+_ide/bootimage/
+
+# Wygenerowane katalogi budowania i platformy (NIE ignoruje katalogu hw/ z .xsa)
+**/build/
+**/Debug/
+**/Release/
+**/debug/
+**/release/
+**/export/
+**/hw/sdt/
+cmake-build-*/
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Skompilowane obiekty, biblioteki i binaria
+*.o
+*.obj
+*.d
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.elf
+*.class
+
+# =============================================================================
+# 3. Vitis HLS / Akceleracja / Emulacja
+# =============================================================================
+*.xclbin
+*.xo
+solution*/syn/
+solution*/impl/
+solution*/.autopilot/
+*_prj/solution*/syn/
+*_prj/solution*/impl/
+*_prj/solution*/.autopilot/
+*.autopilot.db
+*.autopilot.rpt
+vivado_hls.app
+vitis_hls.app
+Work/
+Work_x86/
+hw_emu/
+sw_emu/
+x86simulator_output/
+aiesimulator_output/
+_x/
+sd_card/
+package/
+
+# =============================================================================
+# 4. Jawne wyjątki — pliki, które zawsze mają zostać w repozytorium
+# =============================================================================
+!*.xsa
+!*.wcfg
+
+# =============================================================================
+# 5. Python, OS, edytory i lokalne sekrety
+# =============================================================================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.#*
+.env
+.env.local
+.env.*.local
